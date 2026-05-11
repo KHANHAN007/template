@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Quản lý Đặt Vé - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-bookings-page">
+        <div class="page-header">
+            <h2>Quản lý Đặt Vé</h2>
+        </div>
+        <form class="admin-filter-form" th:action="@{/admin/bookings}" method="get" novalidate>
+            <input class="form-control" name="q" th:value="${q}" placeholder="Mã vé, khách hàng, phim">
+            <select class="form-select" name="bookingStatus">
+                <option value="">Tất cả vé</option>
+                <option value="confirmed" th:selected="${bookingStatus == 'confirmed'}">Đã xác nhận</option>
+                <option value="cancelled" th:selected="${bookingStatus == 'cancelled'}">Đã hủy</option>
+                <option value="pending" th:selected="${bookingStatus == 'pending'}">Đang chờ</option>
+            </select>
+            <select class="form-select" name="paymentStatus">
+                <option value="">Tất cả thanh toán</option>
+                <option value="completed" th:selected="${paymentStatus == 'completed'}">Đã thanh toán</option>
+                <option value="refunded" th:selected="${paymentStatus == 'refunded'}">Đã hoàn</option>
+                <option value="pending" th:selected="${paymentStatus == 'pending'}">Đang chờ</option>
+            </select>
+            <button class="btn btn-primary" type="submit">Lọc</button>
+            <a class="btn btn-outline-light" th:href="@{/admin/bookings}">Xóa lọc</a>
+        </form>
+        <div class="overflow-auto">
+            <table class="table table-hover">
+                <thead>
+                <tr><th>Mã vé</th><th>Khách hàng</th><th>Phim</th><th>Suất chiếu</th><th>Ghế</th><th>Tổng tiền</th><th>Thanh toán</th><th>Trạng thái</th><th>Hành động</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.bookingCode}">BK</td>
+                    <td>
+                        <div th:text="${booking.user.fullName ?: booking.user.username}">User</div>
+                        <small th:text="${booking.user.email}">email</small>
+                    </td>
+                    <td th:text="${booking.showtime.movie.title}">Movie</td>
+                    <td th:text="${#temporals.format(booking.showtime.date, 'dd/MM/yyyy') + ' ' + #temporals.format(booking.showtime.time, 'HH:mm')}">Date</td>
+                    <td th:text="${#strings.listJoin(booking.seatIds, ', ')}">A1</td>
+                    <td class="fw-bold" th:text="|${#numbers.formatDecimal(booking.totalPrice, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</td>
+                    <td><span class="ant-tag" th:classappend="${booking.paymentStatus == 'completed'} ? ' tag-green' : (${booking.paymentStatus == 'refunded'} ? ' tag-gold' : ' tag-blue')" th:text="${booking.paymentStatus}">completed</span></td>
+                    <td><span class="ant-tag" th:classappend="${booking.bookingStatus == 'cancelled'} ? ' tag-red' : ' tag-green'" th:text="${booking.bookingStatus}">confirmed</span></td>
+                    <td class="admin-action-cell"><div class="admin-table-actions"><a class="btn btn-primary btn-sm" th:href="@{/admin/bookings/{id}(id=${booking.id})}">Chi tiết</a></div></td>
+                </tr>
+                <tr th:if="${bookings == null or bookings.isEmpty()}"><td colspan="9" class="text-center text-muted">Không có booking phù hợp</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/admin-pagination :: pager('/admin/bookings')}"></div>
+    </div>
+</main>
+</body>
+</html>

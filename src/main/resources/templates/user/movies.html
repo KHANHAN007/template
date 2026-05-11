@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Lịch chiếu - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="movies-page">
+        <div class="movies-header">
+            <h2>Lịch Chiếu Phim</h2>
+            <form class="movies-filters" th:action="@{/movies}" method="get" novalidate>
+                <input type="hidden" name="status" th:value="${activeStatus}">
+                <input class="form-control" style="width:300px" name="search" th:value="${search}" placeholder="Tìm kiếm phim...">
+                <select class="form-select" style="width:200px" name="genreId">
+                    <option value="">Thể loại</option>
+                    <option th:each="genre : ${genres}" th:value="${genre.id}" th:selected="${genre.id == selectedGenre}" th:text="${genre.name}">Drama</option>
+                </select>
+                <input class="form-control" style="width:200px" type="date" th:value="${today}">
+                <button class="btn btn-primary" type="submit">Tìm</button>
+            </form>
+        </div>
+
+        <div class="movies-tabs nav">
+            <a class="nav-link" th:classappend="${activeStatus == 'now-showing'} ? ' active'" th:href="@{/movies(status='now-showing')}">Phim đang chiếu</a>
+            <a class="nav-link" th:classappend="${activeStatus == 'coming-soon'} ? ' active'" th:href="@{/movies(status='coming-soon')}">Phim sắp chiếu</a>
+        </div>
+
+        <div th:if="${movies.isEmpty()}" class="text-center py-4">Không tìm thấy phim</div>
+        <div th:unless="${movies.isEmpty()}" class="row g-4 movies-grid">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3" th:each="movie : ${movies}">
+                <div th:replace="~{fragments/movie-card :: card(${movie})}"></div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

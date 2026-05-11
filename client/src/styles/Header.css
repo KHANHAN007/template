@@ -1,0 +1,123 @@
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  background: #1f1f1f !important;
+  padding: 0;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 64px;
+}
+
+.header-logo h1 {
+  margin: 0;
+  color: #e50914;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  cursor: pointer;
+}
+
+.header-logo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header-menu {
+  flex: 1;
+  border: none;
+  background: transparent;
+  margin: 0 32px;
+}
+
+.header-menu .ant-menu-item {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.header-menu .ant-menu-item:hover {
+  color: #e50914 !important;
+}
+
+.header-menu .ant-menu-item-selected {
+  color: #e50914 !important;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-search .ant-input {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.header-search .ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.user-avatar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px 12px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.user-avatar:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.user-name {
+  color: #fff;
+  font-weight: 500;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.auth-buttons .ant-btn-primary {
+  background: #e50914;
+  border-color: #e50914;
+}
+
+.auth-buttons .ant-btn-primary:hover {
+  background: #f40612;
+  border-color: #f40612;
+}
+
+@media (max-width: 992px) {
+  .header-menu {
+    display: none;
+  }
+
+  .header-search {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .user-name {
+    display: none;
+  }
+
+  .auth-buttons .ant-btn span {
+    display: none;
+  }
+}

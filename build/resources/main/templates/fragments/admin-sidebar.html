@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="admin-sider" th:fragment="sidebar">
+    <div class="admin-logo">
+        <div class="logo-icon kitty-admin-icon">
+            <img th:src="@{/images/hello-kitty-logo.png}" alt="Kitty Admin">
+        </div>
+        <div class="logo-text">
+            <h2>Kitty Admin</h2>
+            <span>Cinema Care</span>
+        </div>
+    </div>
+    <ul class="ant-menu ant-menu-dark">
+        <li class="ant-menu-item" th:classappend="${adminSection == 'dashboard'} ? ' active'"><a th:href="@{/admin/dashboard}">▦ Dashboard</a></li>
+        <li class="ant-menu-item" th:classappend="${adminSection == 'banners'} ? ' active'"><a th:href="@{/admin/banners}">▧ Quản lý Banner</a></li>
+        <li class="ant-menu-item" th:classappend="${adminSection == 'movies'} ? ' active'"><a th:href="@{/admin/movies}">▣ Quản lý Phim</a></li>
+        <li class="ant-menu-item" th:classappend="${adminSection == 'genres'} ? ' active'"><a th:href="@{/admin/genres}">▥ Quản lý Thể Loại</a></li>
+        <li class="ant-menu-item" th:classappend="${adminSection == 'theaters'} ? ' active'"><a th:href="@{/admin/theaters}">⌖ Quản lý Rạp</a></li>
+        <li class="ant-menu-item" th:classappend="${adminSection == 'rooms'} ? ' active'"><a th:href="@{/admin/rooms}">▤ Quản lý Phòng</a></li>
+        <li class="ant-menu-item" th:classappend="${adminSection == 'showtimes'} ? ' active'"><a th:href="@{/admin/showtimes}">◷ Quản lý Suất Chiếu</a></li>
+        <li class="ant-menu-item" th:classappend="${adminSection == 'bookings'} ? ' active'"><a th:href="@{/admin/bookings}">▨ Quản lý Đặt Vé</a></li>
+        <li class="ant-menu-item" th:classappend="${adminSection == 'users'} ? ' active'"><a th:href="@{/admin/users}">◉ Quản lý Người Dùng</a></li>
+        <li class="ant-menu-item" th:classappend="${adminSection == 'reports'} ? ' active'"><a th:href="@{/admin/reports}">▤ Báo Cáo</a></li>
+    </ul>
+</aside>
+</body>
+</html>

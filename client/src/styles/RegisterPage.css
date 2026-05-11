@@ -1,0 +1,97 @@
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  padding: 40px 20px;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+.register-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.register-card .ant-card-body {
+  padding: 40px;
+}
+
+.register-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.register-header h2 {
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.register-header .ant-typography {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.register-page .ant-form-item-label > label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.login-link .ant-typography {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.login-link a {
+  color: #e50914;
+  font-weight: 500;
+}
+
+.login-link a:hover {
+  color: #ff1f28;
+}
+
+/* Dark theme inputs */
+.register-page .ant-input,
+.register-page .ant-input-password,
+.register-page .ant-picker {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.register-page .ant-input::placeholder,
+.register-page .ant-picker-input > input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.register-page .ant-input:hover,
+.register-page .ant-input:focus,
+.register-page .ant-picker:hover,
+.register-page .ant-picker-focused {
+  border-color: #e50914;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.register-page .ant-input-prefix,
+.register-page .ant-picker-suffix {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.register-page .ant-radio-wrapper {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.register-page .ant-radio-checked .ant-radio-inner {
+  border-color: #e50914;
+  background-color: #e50914;
+}

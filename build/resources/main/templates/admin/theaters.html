@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Quản lý Rạp - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-theaters-page">
+        <div class="page-header">
+            <h2>Quản lý Rạp Chiếu</h2>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#theaterModal">+ Thêm rạp mới</button>
+        </div>
+        <form class="admin-filter-form" th:action="@{/admin/theaters}" method="get" novalidate>
+            <input class="form-control" name="q" th:value="${q}" placeholder="Tìm tên, địa chỉ, điện thoại">
+            <select class="form-select" name="city">
+                <option value="">Tất cả thành phố</option>
+                <option value="Hà Nội" th:selected="${city == 'Hà Nội'}">Hà Nội</option>
+                <option value="TP. Hồ Chí Minh" th:selected="${city == 'TP. Hồ Chí Minh'}">TP. Hồ Chí Minh</option>
+                <option value="Đà Nẵng" th:selected="${city == 'Đà Nẵng'}">Đà Nẵng</option>
+                <option value="Hải Phòng" th:selected="${city == 'Hải Phòng'}">Hải Phòng</option>
+                <option value="Cần Thơ" th:selected="${city == 'Cần Thơ'}">Cần Thơ</option>
+            </select>
+            <select class="form-select" name="status">
+                <option value="">Tất cả trạng thái</option>
+                <option value="active" th:selected="${status == 'active'}">Hoạt động</option>
+                <option value="inactive" th:selected="${status == 'inactive'}">Ngừng</option>
+            </select>
+            <button class="btn btn-primary" type="submit">Lọc</button>
+            <a class="btn btn-outline-light" th:href="@{/admin/theaters}">Xóa lọc</a>
+        </form>
+        <div class="overflow-auto">
+            <table class="table table-hover">
+                <thead><tr><th>Tên rạp</th><th>Địa chỉ</th><th>Thành phố</th><th>Điện thoại</th><th>Tiện ích</th><th>Trạng thái</th><th>Hành động</th></tr></thead>
+                <tbody>
+                <tr th:each="theater : ${theaters}">
+                    <td th:text="${theater.name}">Name</td>
+                    <td th:text="${theater.address}">Address</td>
+                    <td th:text="${theater.city}">City</td>
+                    <td th:text="${theater.phone}">Phone</td>
+                    <td><span class="ant-tag tag-blue" th:each="facility : ${theater.facilities}" th:text="${facility}">IMAX</span></td>
+                    <td><span class="ant-tag" th:classappend="${theater.status == 'active'} ? ' tag-green' : ' tag-red'" th:text="${theater.status == 'active' ? 'Hoạt động' : 'Ngừng'}">active</span></td>
+                    <td class="admin-action-cell">
+                        <div class="admin-table-actions">
+                            <a class="btn btn-primary btn-sm" th:href="@{/admin/theaters(editId=${theater.id})}">Sửa</a>
+                            <form th:action="@{/admin/theaters/{id}/delete(id=${theater.id})}" method="post" novalidate data-confirm-modal data-confirm-title="Xóa rạp" th:attr="data-confirm-message=|Xóa rạp ${theater.name}? Nếu rạp đang có phòng hoặc suất chiếu liên quan thì sẽ không thể xóa.|" data-confirm-button="Xóa" data-confirm-button-class="btn-danger">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <button class="btn btn-danger btn-sm" type="submit">Xóa</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${theaters == null or theaters.isEmpty()}"><td colspan="7" class="text-center text-muted">Không có rạp phù hợp</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/admin-pagination :: pager('/admin/theaters')}"></div>
+        <div class="modal" id="theaterModal" tabindex="-1" th:classappend="${openTheaterModal} ? ' show'">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form th:action="@{/admin/theaters/save}" th:object="${theaterForm}" method="post" novalidate>
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <input type="hidden" th:field="*{id}">
+                        <div class="modal-header"><h5 th:text="${theaterForm.id == null ? 'Thêm rạp mới' : 'Sửa rạp'}">Rạp</h5><a class="btn-close" th:href="@{/admin/theaters}"></a></div>
+                        <div class="modal-body">
+                            <div class="mb-3"><label class="form-label">Tên rạp</label><input class="form-control" th:field="*{name}" th:errorclass="is-invalid"><div class="field-error" th:errors="*{name}"></div></div>
+                            <div class="mb-3"><label class="form-label">Địa chỉ</label><textarea class="form-control" th:field="*{address}" th:errorclass="is-invalid"></textarea><div class="field-error" th:errors="*{address}"></div></div>
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6"><label class="form-label">Thành phố</label><select class="form-select" th:field="*{city}" th:errorclass="is-invalid"><option value="Hà Nội">Hà Nội</option><option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option><option value="Đà Nẵng">Đà Nẵng</option><option value="Hải Phòng">Hải Phòng</option><option value="Cần Thơ">Cần Thơ</option></select><div class="field-error" th:errors="*{city}"></div></div>
+                                <div class="col-12 col-md-6"><label class="form-label">Số điện thoại</label><input class="form-control" th:field="*{phone}" th:errorclass="is-invalid"><div class="field-error" th:errors="*{phone}"></div></div>
+                                <div class="col-12">
+                                    <label class="form-label">Tiện ích</label>
+                                    <div class="admin-checkbox-grid">
+                                        <label class="admin-checkbox-item"><input type="checkbox" th:field="*{facilities}" value="IMAX"><span>IMAX</span></label>
+                                        <label class="admin-checkbox-item"><input type="checkbox" th:field="*{facilities}" value="4DX"><span>4DX</span></label>
+                                        <label class="admin-checkbox-item"><input type="checkbox" th:field="*{facilities}" value="Dolby Atmos"><span>Dolby Atmos</span></label>
+                                        <label class="admin-checkbox-item"><input type="checkbox" th:field="*{facilities}" value="Premium"><span>Premium</span></label>
+                                        <label class="admin-checkbox-item"><input type="checkbox" th:field="*{facilities}" value="Parking"><span>Bãi đỗ xe</span></label>
+                                    </div>
+                                </div>
+                                <div class="col-12"><label class="form-label">Trạng thái</label><select class="form-select" th:field="*{status}"><option value="active">Hoạt động</option><option value="inactive">Ngừng hoạt động</option></select></div>
+                            </div>
+                        </div>
+                        <div class="modal-footer"><a class="btn btn-outline-light" th:href="@{/admin/theaters}">Hủy</a><button class="btn btn-primary" type="submit">Lưu</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

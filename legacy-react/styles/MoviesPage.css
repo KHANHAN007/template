@@ -1,0 +1,80 @@
+/* LEGACY REACT STYLES */
+/* Convert to Bootstrap 5 or other CSS framework for Thymeleaf templates */
+/* DO NOT use React in final system */
+
+.movies-page {
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: calc(100vh - 200px);
+}
+
+.movies-header {
+  margin-bottom: 30px;
+}
+
+.movies-header h2 {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.movies-filters {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.movies-tabs {
+  margin-bottom: 30px;
+}
+
+.movies-tabs .ant-tabs-nav {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+.movies-tabs .ant-tabs-tab {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.movies-tabs .ant-tabs-tab-active {
+  background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+  border-radius: 6px;
+}
+
+.movies-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #fff;
+}
+
+.movies-tabs .ant-tabs-ink-bar {
+  display: none;
+}
+
+.movies-grid {
+  margin-top: 20px;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+@media (max-width: 768px) {
+  .movies-page {
+    padding: 20px 15px;
+  }
+
+  .movies-filters {
+    flex-direction: column;
+  }
+
+  .movies-filters > * {
+    width: 100% !important;
+  }
+}

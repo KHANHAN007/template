@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer class="app-footer" th:fragment="footer">
+    <div class="footer-container">
+        <div class="row g-4">
+            <div class="col-12 col-sm-6 col-md-3">
+                <h4 class="footer-title">Kitty Cinema</h4>
+                <p class="footer-description">Không gian đặt vé xem phim màu hồng, dễ thương và tiện lợi cho mọi buổi hẹn điện ảnh.</p>
+                <div class="d-flex gap-3">
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+                <h4 class="footer-title">Danh mục</h4>
+                <ul class="footer-links">
+                    <li><a th:href="@{/movies}">Lịch chiếu</a></li>
+                    <li><a th:href="@{/cinemas}">Rạp chiếu</a></li>
+                    <li><a th:href="@{/movies(status='coming-soon')}">Phim sắp chiếu</a></li>
+                </ul>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+                <h4 class="footer-title">Chính sách</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Điều khoản sử dụng</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Chính sách hoàn tiền</a></li>
+                    <li><a href="#">Câu hỏi thường gặp</a></li>
+                </ul>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+                <h4 class="footer-title">Liên hệ</h4>
+                <div class="footer-contact d-flex flex-column gap-2">
+                    <span>⌖ 84 Láng Hạ, Ba Đình, Hà Nội</span>
+                    <span>☎ Điện thoại: 024.35142 - Fax: 024.35142</span>
+                    <span>✉ Email: contact@ncc.vn</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+                <span class="footer-copyright">© <span th:text="${#dates.year(#dates.createNow())}">2026</span> <span th:text="${appName}">NCC Cinema</span>. All rights reserved.</span>
+                <span class="footer-legal">Cơ quan chủ quản: BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCH</span>
+            </div>
+            <p class="footer-legal-text">Bản quyền thuộc Trung tâm Chiếu phim Quốc gia - Giấy phép số: 25/GP-TTĐT ngày 31/8/2020 - Chịu trách nhiệm Nội dung: Ông Đức Trung - Giám đốc</p>
+            <p class="footer-legal-text">Địa chỉ: 87 Láng Hạ, Quận Ba Đình, Tp Hà Nội - Điện thoại: 024.35142778</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,445 @@
+{
+  "genres": [
+    { "id": 1, "name": "Drama", "slug": "drama", "description": "Phim tâm lý, kịch tính" },
+    { "id": 2, "name": "Comedy", "slug": "comedy", "description": "Phim hài" },
+    { "id": 3, "name": "Family", "slug": "family", "description": "Phim gia đình" },
+    { "id": 4, "name": "Action", "slug": "action", "description": "Phim hành động" },
+    { "id": 5, "name": "Sci-Fi", "slug": "sci-fi", "description": "Phim khoa học viễn tưởng" },
+    { "id": 6, "name": "Thriller", "slug": "thriller", "description": "Phim ly kỳ, căng thẳng" },
+    { "id": 7, "name": "Horror", "slug": "horror", "description": "Phim kinh dị" },
+    { "id": 8, "name": "Romance", "slug": "romance", "description": "Phim tình cảm" },
+    { "id": 9, "name": "Adventure", "slug": "adventure", "description": "Phim phiêu lưu" },
+    { "id": 10, "name": "Animation", "slug": "animation", "description": "Phim hoạt hình" }
+  ],
+  "movies": [
+    {
+      "id": 1,
+      "title": "CƯỜI XUYÊN BIÊN GIỚI - T13",
+      "englishTitle": "HOW TO MAKE MILLIONS BEFORE GRANDMA DIES",
+      "description": "Chuyện kể về M, một gã trai trẻ bỏ học để livestream suốt ngày nhưng không kiếm được đồng nào. Khi nghe tin bà nội của mình bị ung thư dạ dày, M đã trở về chăm sóc bà với hy vọng được thừa kế tài sản. Tuy nhiên, những ngày sống cùng bà đã làm thay đổi hoàn toàn cuộc đời và suy nghĩ của anh.",
+      "director": "Pat Boonnitipat",
+      "cast": ["Putthipong Assaratanakul", "Usha Seamkhum", "Sanya Kunakorn"],
+      "genreIds": [1, 2, 3],
+      "duration": 125,
+      "releaseDate": "2024-10-18",
+      "rating": "T13",
+      "language": "Vietnamese Subtitle",
+      "poster": "https://images.unsplash.com/photo-1594908900066-3f47337549d8?w=300&h=450&fit=crop",
+      "banner": "https://images.unsplash.com/photo-1594908900066-3f47337549d8?w=1200&h=400&fit=crop",
+      "trailer": "https://www.youtube.com/watch?v=example1",
+      "status": "now-showing",
+      "views": 15420,
+      "createdAt": "2024-09-18T00:00:00Z",
+      "updatedAt": "2024-12-09T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "title": "VENOM: KÈO CUỐI - T13",
+      "englishTitle": "VENOM: THE LAST DANCE",
+      "description": "Tom Hardy trở lại vai diễn Venom, một trong những nhân vật vĩ đại và phức tạp nhất của Marvel, trong phần phim bom tấn cuối cùng của bộ ba phim. Eddie và Venom đang chạy trốn. Bị săn đuổi bởi cả hai thế giới của họ và với mạng lưới đang thu hẹp, bộ đôi buộc phải đưa ra quyết định tàn khốc sẽ hạ màn vũ điệu cuối cùng của Venom và Eddie.",
+      "director": "Kelly Marcel",
+      "cast": ["Tom Hardy", "Chiwetel Ejiofor", "Juno Temple"],
+      "genreIds": [4, 5, 6],
+      "duration": 109,
+      "releaseDate": "2024-10-25",
+      "rating": "T13",
+      "language": "Vietnamese Dubbed",
+      "poster": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&h=450&fit=crop",
+      "banner": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200&h=400&fit=crop",
+      "trailer": "https://www.youtube.com/watch?v=example2",
+      "status": "now-showing",
+      "views": 28350,
+      "createdAt": "2024-09-25T00:00:00Z",
+      "updatedAt": "2024-12-09T00:00:00Z"
+    },
+    {
+      "id": 3,
+      "title": "ÁC QUỶ MA SÓI - T18",
+      "englishTitle": "WEREWOLVES",
+      "description": "Sau khi siêu trăng khổng lồ xuất hiện một năm trước đã biến đổi gần như tất cả mọi người trên Trái Đất thành người sói, một gia đình phải đấu tranh để sinh tồn trong thế giới mới đầy nguy hiểm này. Họ phải đối mặt với những sinh vật dữ dội và tìm cách sống sót qua đêm dài đầy kinh hoàng.",
+      "director": "Steven C. Miller",
+      "cast": ["Frank Grillo", "Ilfenesh Hadera", "James Kyson"],
+      "genreIds": [7, 6, 4],
+      "duration": 94,
+      "releaseDate": "2024-12-06",
+      "rating": "T18",
+      "language": "Vietnamese Subtitle",
+      "poster": "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=300&h=450&fit=crop",
+      "banner": "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=1200&h=400&fit=crop",
+      "trailer": "https://www.youtube.com/watch?v=example3",
+      "status": "now-showing",
+      "views": 12890,
+      "createdAt": "2024-11-06T00:00:00Z",
+      "updatedAt": "2024-12-09T00:00:00Z"
+    }
+  ],
+  "theaters": [
+    {
+      "id": 1,
+      "name": "CGV Vincom Center Hà Nội",
+      "address": "191 Bà Triệu, Hai Bà Trưng, Hà Nội",
+      "city": "Hà Nội",
+      "phone": "1900 6017",
+      "facilities": ["IMAX", "4DX", "Dolby Atmos"],
+      "coordinates": {
+        "lat": 21.0144,
+        "lng": 105.849
+      },
+      "status": "active",
+      "createdAt": "2024-01-01T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "CGV Aeon Long Biên",
+      "address": "Aeon Mall, 27 Cổ Linh, Long Biên, Hà Nội",
+      "city": "Hà Nội",
+      "phone": "1900 6017",
+      "facilities": ["Dolby Atmos", "Premium"],
+      "coordinates": {
+        "lat": 21.0535,
+        "lng": 105.892
+      },
+      "status": "active",
+      "createdAt": "2024-01-01T00:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "CGV Vincom Mega Mall Royal City",
+      "address": "72A Nguyễn Trãi, Thanh Xuân, Hà Nội",
+      "city": "Hà Nội",
+      "phone": "1900 6017",
+      "facilities": ["IMAX", "Gold Class", "Starium"],
+      "coordinates": {
+        "lat": 20.9971,
+        "lng": 105.821
+      },
+      "status": "active",
+      "createdAt": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "screens": [
+    {
+      "id": 1,
+      "theaterId": 1,
+      "name": "Phòng chiếu số 1",
+      "type": "IMAX",
+      "rows": 10,
+      "seatsPerRow": 20,
+      "totalSeats": 200,
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "theaterId": 1,
+      "name": "Phòng chiếu số 2",
+      "type": "2D",
+      "rows": 10,
+      "seatsPerRow": 15,
+      "totalSeats": 150,
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "theaterId": 1,
+      "name": "Phòng chiếu số 3",
+      "type": "2D",
+      "rows": 10,
+      "seatsPerRow": 15,
+      "totalSeats": 150,
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "theaterId": 2,
+      "name": "Phòng chiếu số 4",
+      "type": "2D",
+      "rows": 8,
+      "seatsPerRow": 16,
+      "totalSeats": 128,
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "theaterId": 3,
+      "name": "Phòng chiếu số 5",
+      "type": "2D",
+      "rows": 10,
+      "seatsPerRow": 10,
+      "totalSeats": 100,
+      "status": "active"
+    }
+  ],
+  "ticket_prices": [
+    {
+      "id": 1,
+      "seatType": "standard",
+      "dayType": "weekday",
+      "screenType": "2D",
+      "price": 75000
+    },
+    {
+      "id": 2,
+      "seatType": "vip",
+      "dayType": "weekday",
+      "screenType": "2D",
+      "price": 95000
+    },
+    {
+      "id": 3,
+      "seatType": "couple",
+      "dayType": "weekday",
+      "screenType": "2D",
+      "price": 180000
+    },
+    {
+      "id": 4,
+      "seatType": "standard",
+      "dayType": "weekend",
+      "screenType": "2D",
+      "price": 90000
+    },
+    {
+      "id": 5,
+      "seatType": "standard",
+      "dayType": "weekday",
+      "screenType": "IMAX",
+      "price": 120000
+    },
+    {
+      "id": 6,
+      "seatType": "standard",
+      "dayType": "weekday",
+      "screenType": "4DX",
+      "price": 150000
+    }
+  ],
+  "showtimes": [
+    {
+      "id": 1,
+      "movieId": 1,
+      "theaterId": 1,
+      "screenId": 2,
+      "date": "2024-12-09",
+      "time": "18:00",
+      "format": "2D",
+      "language": "Phụ đề",
+      "availableSeats": 120,
+      "totalSeats": 150,
+      "status": "active",
+      "createdAt": "2024-12-08T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "movieId": 1,
+      "theaterId": 1,
+      "screenId": 3,
+      "date": "2024-12-09",
+      "time": "20:45",
+      "format": "2D",
+      "language": "Phụ đề",
+      "availableSeats": 95,
+      "totalSeats": 150,
+      "status": "active",
+      "createdAt": "2024-12-08T00:00:00Z"
+    },
+    {
+      "id": 3,
+      "movieId": 2,
+      "theaterId": 1,
+      "screenId": 1,
+      "date": "2024-12-09",
+      "time": "19:30",
+      "format": "IMAX",
+      "language": "Lồng tiếng",
+      "availableSeats": 180,
+      "totalSeats": 200,
+      "status": "active",
+      "createdAt": "2024-12-08T00:00:00Z"
+    },
+    {
+      "id": 4,
+      "movieId": 2,
+      "theaterId": 2,
+      "screenId": 4,
+      "date": "2024-12-09",
+      "time": "21:00",
+      "format": "2D",
+      "language": "Lồng tiếng",
+      "availableSeats": 110,
+      "totalSeats": 128,
+      "status": "active",
+      "createdAt": "2024-12-08T00:00:00Z"
+    },
+    {
+      "id": 5,
+      "movieId": 3,
+      "theaterId": 3,
+      "screenId": 5,
+      "date": "2024-12-09",
+      "time": "22:30",
+      "format": "2D",
+      "language": "Phụ đề",
+      "availableSeats": 88,
+      "totalSeats": 100,
+      "status": "active",
+      "createdAt": "2024-12-08T00:00:00Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "userId": 1,
+      "showtimeId": 1,
+      "seatIds": ["1-2-A-1", "1-2-A-2"],
+      "totalPrice": 150000,
+      "paymentMethod": "VnPay",
+      "bookingStatus": "confirmed",
+      "paymentStatus": "completed",
+      "bookingDate": "2024-12-08T10:30:00Z",
+      "bookingCode": "BK20241208001",
+      "expiryTime": "2024-12-08T10:35:00Z",
+      "isUsed": false,
+      "createdAt": "2024-12-08T10:30:00Z",
+      "updatedAt": "2024-12-08T10:35:00Z"
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "title": "Chương trình phim kỷ niệm nhân dịp 70 năm Giải phóng Thủ đô",
+      "slug": "chuong-trinh-phim-ky-niem-70-nam-giai-phong-thu-do",
+      "summary": "Nhân dịp Kỷ niệm 70 năm Ngày Giải phóng Thủ đô (10/10/1954 - 10/10/2024), Trung tâm Chiếu phim Quốc gia tổ chức chương trình phim đặc biệt...",
+      "content": "Chương trình bao gồm các bộ phim kinh điển về Hà Nội và những ngày đầu giải phóng thủ đô, mang ý nghĩa lịch sử sâu sắc...",
+      "image": "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&h=400&fit=crop",
+      "category": "event",
+      "publishDate": "2024-10-01T08:00:00Z",
+      "author": "NCC Admin",
+      "views": 2450
+    },
+    {
+      "id": 2,
+      "title": "NCC tổ chức LHP 'Từng Bừng - Tết sum vầy' từ ngày 23/1/2025",
+      "slug": "ncc-to-chuc-lhp-tung-bung-tet-sum-vay",
+      "summary": "Trung tâm Chiếu phim Quốc gia tổ chức Liên hoan phim 'Từng Bừng - Tết sum vầy' với nhiều hoạt động đặc sắc dịp Tết Nguyên đán 2025...",
+      "content": "Liên hoan phim sẽ diễn ra từ ngày 23/1 đến hết tháng 2/2025 với hàng loạt phim hay, các hoạt động văn hóa truyền thống và nhiều phần quà hấp dẫn...",
+      "image": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&h=400&fit=crop",
+      "category": "event",
+      "publishDate": "2024-12-01T09:00:00Z",
+      "author": "NCC Admin",
+      "views": 3120
+    }
+  ],
+  "promotions": [
+    {
+      "id": 1,
+      "title": "60% Caramen - Phô mai",
+      "description": "Giảm giá 60% cho combo bắp caramen và phô mai size L",
+      "discount": 60,
+      "discountType": "percentage",
+      "validFrom": "2024-12-01T00:00:00Z",
+      "validTo": "2024-12-31T23:59:59Z",
+      "image": "https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?w=400&h=300&fit=crop",
+      "terms": "Áp dụng cho tất cả các rạp. Không áp dụng đồng thời với các khuyến mãi khác.",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "title": "Ưu đãi đồng giá - Happy Monday",
+      "description": "Vé xem phim chỉ 50.000đ vào mỗi thứ 2 tuần",
+      "discount": 25000,
+      "discountType": "fixed",
+      "validFrom": "2024-12-01T00:00:00Z",
+      "validTo": "2024-12-31T23:59:59Z",
+      "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=300&fit=crop",
+      "terms": "Chỉ áp dụng vào thứ 2 hàng tuần. Giới hạn 2 vé/người",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "title": "Ưu đãi sinh viên U22",
+      "description": "Học sinh sinh viên U22 được giảm 20% khi mua vé",
+      "discount": 20,
+      "discountType": "percentage",
+      "validFrom": "2024-12-01T00:00:00Z",
+      "validTo": "2024-12-31T23:59:59Z",
+      "image": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&h=300&fit=crop",
+      "terms": "Xuất trình thẻ sinh viên hoặc CMND xác nhận độ tuổi",
+      "status": "active"
+    }
+  ],
+  "festivals": [
+    {
+      "id": 1,
+      "title": "Liên hoan phim Châu Âu tại Trung tâm Chiếu phim Quốc gia",
+      "slug": "lien-hoan-phim-chau-au-2024",
+      "description": "European Film Festival 2024 giới thiệu những bộ phim xuất sắc từ các nước châu Âu",
+      "startDate": "2024-11-14",
+      "endDate": "2024-11-27",
+      "venue": "Trung tâm Chiếu phim Quốc gia",
+      "image": "https://images.unsplash.com/photo-1542204625-ca6c00a9957f?w=800&h=600&fit=crop",
+      "banner": "https://images.unsplash.com/photo-1542204625-ca6c00a9957f?w=1200&h=400&fit=crop",
+      "movies": [
+        {
+          "title": "Sức khỏe giữ cho ta ở bên nhau",
+          "country": "Đức",
+          "duration": 114,
+          "date": "14.11.2024 - 20:00"
+        },
+        {
+          "title": "Cô đơn sống sót",
+          "country": "Bulgaria",
+          "duration": 104,
+          "date": "15.11.2024 - 20:00"
+        }
+      ],
+      "status": "upcoming"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@cinema.com",
+      "password": "admin123",
+      "fullName": "Admin User",
+      "phone": "0901234567",
+      "dateOfBirth": "1990-01-01",
+      "gender": "male",
+      "role": "admin",
+      "membershipLevel": "platinum",
+      "points": 5000,
+      "avatar": "",
+      "status": "active",
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2024-12-09T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "email": "user@cinema.com",
+      "password": "user123",
+      "fullName": "Nguyễn Văn A",
+      "phone": "0987654321",
+      "dateOfBirth": "1990-01-01",
+      "gender": "male",
+      "role": "user",
+      "membershipLevel": "gold",
+      "points": 1500,
+      "avatar": "",
+      "status": "active",
+      "createdAt": "2024-02-01T00:00:00Z",
+      "updatedAt": "2024-12-09T00:00:00Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": 1,
+      "bookingId": 1,
+      "userId": 1,
+      "method": "VnPay",
+      "amount": 150000,
+      "status": "completed",
+      "transactionId": "VNP20241208001",
+      "paymentDate": "2024-12-08T10:35:00Z",
+      "createdAt": "2024-12-08T10:35:00Z"
+    }
+  ]
+}

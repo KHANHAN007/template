@@ -1,0 +1,228 @@
+.movie-detail-page {
+  margin: -24px;
+}
+
+.movie-header {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  min-height: 600px;
+}
+
+.movie-header-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.7),
+    rgba(20, 20, 20, 0.95)
+  );
+  min-height: 600px;
+  padding: 48px 24px;
+}
+
+.movie-header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.movie-poster {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.movie-rating {
+  font-size: 16px;
+  padding: 6px 16px;
+  margin-bottom: 12px;
+}
+
+.movie-title {
+  color: #fff !important;
+  font-size: 42px !important;
+  font-weight: 700 !important;
+  margin-bottom: 8px !important;
+}
+
+.movie-english-title {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.65);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.movie-meta-info {
+  display: flex;
+  gap: 24px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+}
+
+.meta-item .anticon {
+  color: #e50914;
+  margin-right: 6px;
+}
+
+.movie-description {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 24px 0 !important;
+}
+
+.movie-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.movie-info-grid strong {
+  color: #e50914;
+}
+
+.movie-price-info {
+  margin: 24px 0;
+}
+
+.movie-price-info strong {
+  color: #e50914;
+  font-size: 16px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.price-list {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.price-list div {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+}
+
+.trailer-button {
+  background: #e50914;
+  border-color: #e50914;
+  height: 48px;
+  padding: 0 32px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.showtimes-section {
+  max-width: 1400px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+.showtimes-section h2 {
+  color: #fff;
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.showtimes-filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.no-showtimes {
+  background: #1f1f1f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  padding: 48px;
+}
+
+.no-showtimes .ant-typography {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 16px;
+}
+
+.cinema-showtime-card {
+  background: #1f1f1f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 16px;
+}
+
+.cinema-showtime-card .ant-card-body {
+  padding: 24px;
+}
+
+.cinema-info h4 {
+  color: #fff;
+  margin: 0 0 8px 0;
+}
+
+.cinema-info .ant-typography-secondary {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.showtime-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.showtime-slot {
+  height: auto;
+  padding: 12px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  transition: all 0.3s;
+}
+
+.showtime-slot:hover {
+  background: #e50914;
+  border-color: #e50914;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.showtime-time {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.showtime-room {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 4px;
+}
+
+.showtime-available {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 768px) {
+  .movie-title {
+    font-size: 28px !important;
+  }
+
+  .movie-english-title {
+    font-size: 14px;
+  }
+
+  .movie-meta-info {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .showtime-slots {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+}

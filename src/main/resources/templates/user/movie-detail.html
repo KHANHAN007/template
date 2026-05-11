@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${movie.title} + ' - NCC Cinema'">Chi tiết phim</title>
+</head>
+<body>
+<main>
+    <div class="movie-detail-page">
+        <div class="movie-header" th:style="'background-image:url(' + ${movie.bannerUrl != null ? movie.bannerUrl : movie.posterUrl} + ')'">
+            <div class="movie-header-overlay">
+                <div class="movie-header-content">
+                    <div class="row g-4">
+                        <div class="col-12 col-md-4">
+                            <img th:src="${movie.posterUrl}"
+                                 th:alt="${movie.title}"
+                                 th:data-fallback="@{/images/default-movie.svg}"
+                                 onerror="this.onerror=null;this.src=this.dataset.fallback;"
+                                 class="movie-poster">
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <h1 class="movie-title" th:text="${movie.title}">Tên phim</h1>
+                            <div class="movie-detail-chip-row">
+                                <span class="movie-detail-chip movie-age-rating" th:text="${movie.rating ?: 'P'}">T13</span>
+                                <span class="movie-detail-chip movie-format" th:text="${movieDefaultFormat ?: '2D'}">2D</span>
+                                <span class="movie-detail-chip" th:text="${movie.status == 'coming-soon' ? 'Sắp chiếu' : 'Đang chiếu'}">Đang chiếu</span>
+                            </div>
+                            <div class="movie-meta">
+                                <div class="meta-item">◷ <span th:text="${movie.duration}">120</span> phút</div>
+                                <div class="meta-item">▣ <span th:text="${movie.releaseDate != null ? #temporals.format(movie.releaseDate, 'dd/MM/yyyy') : 'Chưa cập nhật'}">01/01/2026</span></div>
+                                <div class="meta-item">Ngôn ngữ: <span th:text="${movie.language}">Vietnamese</span></div>
+                            </div>
+                            <p class="movie-description" th:text="${movie.description}">Description</p>
+                            <div class="movie-info-grid">
+                                <div><strong>Thể loại:</strong><br><span th:text="${movie.genreText}">Drama</span></div>
+                                <div><strong>Độ tuổi:</strong><br><span th:text="${movie.rating ?: 'P'}">T13</span></div>
+                                <div><strong>Định dạng:</strong><br><span th:text="${movieDefaultFormat ?: '2D'}">2D</span></div>
+                                <div><strong>Đạo diễn:</strong><br><span th:text="${movie.director}">Director</span></div>
+                                <div><strong>Diễn viên:</strong><br><span th:text="${movie.castText}">Cast</span></div>
+                                <div><strong>Ngôn ngữ:</strong><br><span th:text="${movie.language}">Language</span></div>
+                            </div>
+                            <div class="movie-price-info">
+                                <strong>Giá vé:</strong>
+                                <div class="price-list">
+                                    <div>Ghế thường: 75.000 ₫ (Thứ 2-5)</div>
+                                    <div>Ghế VIP: 95.000 ₫ (Thứ 2-5)</div>
+                                    <div>Ghế đôi: 180.000 ₫ (Thứ 2-5)</div>
+                                </div>
+                            </div>
+                            <a class="ant-btn ant-btn-primary trailer-button" th:if="${movie.trailerUrl}" th:href="${movie.trailerUrl}" target="_blank">▶ Xem trailer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="showtimes-section">
+            <h2>Chọn suất chiếu</h2>
+            <div class="detail-date-picker" th:if="${!availableDates.isEmpty()}">
+                <a th:each="date : ${availableDates}"
+                   class="detail-date-pill"
+                   th:classappend="${date.equals(selectedDate)} ? ' active'"
+                   th:href="@{/movies/{id}(id=${movie.id}, date=${date})}">
+                    <span th:text="${#temporals.format(date, 'EEE')}">T2</span>
+                    <strong th:text="${#temporals.format(date, 'dd/MM')}">09/05</strong>
+                </a>
+            </div>
+            <div th:if="${showtimes.isEmpty()}" class="detail-empty-showtimes">Không có suất chiếu trong thời gian này</div>
+            <div th:each="entry : ${showtimesByTheater}" class="card mb-3 detail-showtime-card">
+                <div class="card-header">
+                    <strong th:text="${entry.key}">Rạp</strong>
+                    <div class="small text-muted" th:text="${entry.value[0].theater != null ? entry.value[0].theater.address : 'Chưa cập nhật địa chỉ'}">Địa chỉ</div>
+                </div>
+                <div class="card-body">
+                    <div class="row g-2">
+                        <div class="col-6 col-sm-4 col-md-3 col-lg-2" th:each="showtime : ${entry.value}">
+                            <a class="detail-showtime-slot w-100" th:href="@{/booking/{id}(id=${showtime.id})}">
+                                <strong th:text="${#temporals.format(showtime.time, 'HH:mm')}">10:00</strong>
+                                <span class="badge bg-primary" th:text="${showtime.format + ' - ' + showtime.language}">2D</span>
+                                <small th:text="${showtime.availableSeats} + ' ghế trống'">100 ghế trống</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

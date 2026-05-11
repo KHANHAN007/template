@@ -1,0 +1,97 @@
+.movie-rating-modal .movie-info {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #434343;
+}
+
+.movie-rating-modal .ant-rate {
+  color: #fadb14;
+}
+
+.movie-ratings-list {
+  margin-top: 32px;
+}
+
+.movie-ratings-list .ratings-summary {
+  padding: 24px;
+  background-color: #1f1f1f;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.movie-ratings-list .average-rating {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.movie-ratings-list .rating-number {
+  font-size: 48px;
+  font-weight: bold;
+  color: #fadb14;
+  line-height: 1;
+}
+
+.movie-ratings-list .ratings-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.movie-ratings-list .rating-item {
+  padding: 16px;
+  background-color: #1f1f1f;
+  border-radius: 8px;
+  border: 1px solid #303030;
+}
+
+.movie-ratings-list .rating-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.movie-ratings-list .rating-comment {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
+
+.ratings-loading,
+.no-ratings {
+  padding: 48px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Dark theme overrides */
+.movie-rating-modal .ant-modal-content {
+  background-color: #1f1f1f;
+}
+
+.movie-rating-modal .ant-modal-header {
+  background-color: #1f1f1f;
+  border-bottom: 1px solid #434343;
+}
+
+.movie-rating-modal .ant-modal-title {
+  color: #fff;
+}
+
+.movie-rating-modal .ant-form-item-label > label {
+  color: #fff;
+}
+
+.movie-rating-modal .ant-input-textarea textarea {
+  background-color: #262626;
+  border-color: #434343;
+  color: #fff;
+}
+
+.movie-rating-modal .ant-input-textarea textarea:focus {
+  border-color: #1890ff;
+}
+
+.movie-rating-modal .ant-input-textarea .ant-input-show-count-suffix {
+  color: rgba(255, 255, 255, 0.45);
+}

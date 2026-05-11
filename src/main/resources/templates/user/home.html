@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Trang chủ - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="home-page kitty-home">
+        <section class="home-hero-section">
+            <div id="kittyHeroCarousel"
+                 class="carousel slide home-hero-carousel"
+                 data-home-hero="true">
+                <div class="carousel-inner">
+                    <div class="carousel-item home-hero-slide home-brand-slide active">
+                        <div class="slide-elements">
+                            <div class="background-fade"
+                                 style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1800&q=85')"></div>
+                            <div class="cover-fade">
+                                <div class="cover-image">
+                                    <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1800&q=85"
+                                         alt="Kitty Cinema"
+                                         loading="lazy">
+                                </div>
+                            </div>
+                            <div class="hero-vignette"></div>
+                            <div class="safe-area brand-safe-area">
+                                <div class="slide-content brand-slide-content">
+                                    <div class="media-item text-center">
+                                        <p class="media-kicker">✧ Chào Mừng Đến Với ✧</p>
+                                        <h1 class="media-title">Kitty Cinema</h1>
+                                        <p class="description">Trải nghiệm điện ảnh thật dễ thương và đáng yêu 🎬✨</p>
+                                        <div class="hero-touch justify-content-center">
+                                            <a class="hero-primary-btn" th:href="@{/movies}">Xem Phim Ngay</a>
+                                            <a class="hero-secondary-btn" th:href="@{/movies(status='coming-soon')}">Phim Sắp Chiếu</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div th:each="banner, stat : ${banners}"
+                         class="carousel-item home-hero-slide home-movie-slide">
+                        <div class="slide-elements" th:if="${banner.type == 'movie' and banner.movie != null}">
+                            <div class="background-fade"
+                                 th:style="'background-image:url(' + ${banner.movie.bannerUrl != null ? banner.movie.bannerUrl : banner.movie.posterUrl} + ')'"></div>
+                            <div class="cover-fade">
+                                <div class="cover-image">
+                                    <img th:src="${banner.movie.bannerUrl != null ? banner.movie.bannerUrl : banner.movie.posterUrl}"
+                                         th:alt="${banner.movie.title}"
+                                         th:data-fallback="@{/images/default-movie.svg}"
+                                         onerror="this.onerror=null;this.src=this.dataset.fallback;"
+                                         loading="lazy">
+                                </div>
+                            </div>
+                            <div class="hero-vignette"></div>
+                            <div class="safe-area">
+                                <div class="slide-content">
+                                    <div class="media-item">
+                                        <p class="media-kicker">Đang chiếu tại Kitty Cinema</p>
+                                        <h1 class="media-title">
+                                            <a th:href="@{/movies/{id}(id=${banner.movie.id})}" th:text="${banner.movie.title}">Movie</a>
+                                        </h1>
+                                        <h3 class="media-alias-title"
+                                            th:if="${banner.movie.englishTitle != null and !banner.movie.englishTitle.isBlank()}"
+                                            th:text="${banner.movie.englishTitle}">English</h3>
+                                        <div class="hl-tags">
+                                            <div class="tag-imdb"><span th:text="${banner.movie.rating ?: 'P'}">P</span></div>
+                                            <div class="tag-classic" th:if="${banner.movie.releaseDate != null}">
+                                                <span th:text="${#temporals.format(banner.movie.releaseDate, 'yyyy')}">2026</span>
+                                            </div>
+                                            <div class="tag-classic"><span th:text="|${banner.movie.duration}p|">120p</span></div>
+                                        </div>
+                                        <div class="description lim-3" th:text="${banner.movie.description}">Description</div>
+                                        <div class="hero-touch">
+                                            <a class="button-play" th:href="@{/movies/{id}(id=${banner.movie.id})}">▶</a>
+                                            <a class="hero-info-btn" th:href="@{/movies/{id}(id=${banner.movie.id})}">i</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-elements" th:if="${banner.type == 'event' and banner.imageUrl != null}">
+                            <div class="background-fade"
+                                 th:style="'background-image:url(' + ${banner.imageUrl} + ')'"></div>
+                            <div class="cover-fade">
+                                <div class="cover-image">
+                                    <img th:src="${banner.imageUrl}"
+                                         th:alt="${banner.title ?: 'Sự kiện Kitty Cinema'}"
+                                         th:data-fallback="@{/images/default-movie.svg}"
+                                         onerror="this.onerror=null;this.src=this.dataset.fallback;"
+                                         loading="lazy">
+                                </div>
+                            </div>
+                            <div class="hero-vignette"></div>
+                            <div class="safe-area">
+                                <div class="slide-content">
+                                    <div class="media-item">
+                                        <p class="media-kicker">Sự kiện tại Kitty Cinema</p>
+                                        <h1 class="media-title">
+                                            <a th:href="${banner.link != null and !banner.link.isBlank() ? banner.link : '/movies'}"
+                                               th:text="${banner.title ?: 'Sự kiện đặc biệt'}">Sự kiện đặc biệt</a>
+                                        </h1>
+                                        <div class="description lim-3">Đừng bỏ lỡ chương trình đang diễn ra tại Kitty Cinema.</div>
+                                        <div class="hero-touch">
+                                            <a class="hero-primary-btn"
+                                               th:href="${banner.link != null and !banner.link.isBlank() ? banner.link : '/movies'}">Xem ngay</a>
+                                            <a class="hero-secondary-btn" th:href="@{/movies}">Danh sách phim</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-indicators home-hero-thumbnails">
+                    <button type="button"
+                            class="active"
+                            data-home-slide-to="0"
+                            aria-label="Kitty Cinema"></button>
+                    <button th:each="banner, stat : ${banners}"
+                            type="button"
+                            th:data-home-slide-to="${stat.index + 1}"
+                            th:style="${banner.type == 'movie' and banner.movie != null}
+                                ? 'background-image:url(' + ${banner.movie.posterUrl != null ? banner.movie.posterUrl : banner.movie.bannerUrl} + ')'
+                                : 'background-image:url(' + ${banner.imageUrl} + ')'"
+                            th:aria-label="${banner.type == 'movie' and banner.movie != null ? banner.movie.title : banner.title}"></button>
+                </div>
+                <button class="carousel-control-prev home-carousel-control" type="button" data-home-prev>
+                    <span aria-hidden="true">‹</span>
+                    <span class="visually-hidden">Trước</span>
+                </button>
+                <button class="carousel-control-next home-carousel-control" type="button" data-home-next>
+                    <span aria-hidden="true">›</span>
+                    <span class="visually-hidden">Sau</span>
+                </button>
+            </div>
+        </section>
+
+        <div class="kitty-main container">
+        <section class="kitty-section movies-section">
+            <div class="kitty-section-header">
+                <div class="kitty-section-icon">🍿</div>
+                <div class="kitty-section-copy">
+                    <h2>Phim Đang Chiếu</h2>
+                    <p>Những bộ phim hot nhất hiện nay</p>
+                </div>
+                <a th:href="@{/movies}" class="kitty-view-all ms-auto">Xem tất cả ›</a>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-sm-6 col-lg-3" th:each="movie : ${nowShowingMovies}">
+                    <div th:replace="~{fragments/movie-card :: card(${movie})}"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="kitty-section movies-section" th:if="${!comingSoonMovies.isEmpty()}">
+            <div class="kitty-section-header">
+                <div class="kitty-section-icon">🎀</div>
+                <div class="kitty-section-copy">
+                    <h2>Phim Sắp Chiếu</h2>
+                    <p>Đón chờ những bộ phim sắp ra mắt</p>
+                </div>
+                <a th:href="@{/movies(status='coming-soon')}" class="kitty-view-all ms-auto">Xem tất cả ›</a>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-sm-6 col-lg-4" th:each="movie : ${comingSoonMovies}">
+                    <div th:replace="~{fragments/movie-card :: card(${movie})}"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="kitty-offer-section text-center">
+            <h2>Ưu Đãi Đặc Biệt</h2>
+            <p>Giảm giá vé online vào các khung giờ đáng yêu trong tuần!</p>
+            <a class="btn kitty-offer-button" th:href="@{/movies}">Đặt Vé Ngay</a>
+        </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

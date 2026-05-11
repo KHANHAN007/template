@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/admin-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Dashboard - Cinema Admin</title>
+</head>
+<body>
+<main>
+    <div class="admin-dashboard">
+        <div class="dashboard-header"><h2>▦ Dashboard</h2></div>
+        <div class="row g-3">
+            <div class="col-12 col-sm-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-muted">Tổng phim</div><h2 class="text-danger" th:text="${totalMovies}">0</h2></div></div></div>
+            <div class="col-12 col-sm-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-muted">Tổng đặt vé</div><h2 class="text-success" th:text="${totalBookings}">0</h2></div></div></div>
+            <div class="col-12 col-sm-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-muted">Doanh thu</div><h2 class="text-warning" th:text="|${#numbers.formatDecimal(totalRevenue, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</h2></div></div></div>
+            <div class="col-12 col-sm-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-muted">Người dùng</div><h2 style="color:#1890ff" th:text="${totalUsers}">0</h2></div></div></div>
+        </div>
+        <div class="row g-3 mt-3">
+            <div class="col-12 col-lg-8">
+                <div class="card">
+                    <div class="card-header">Đặt vé gần đây</div>
+                    <div class="card-body overflow-auto">
+                        <table class="table table-hover">
+                            <thead><tr><th>Mã đặt vé</th><th>Phim</th><th>Ghế</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
+                            <tbody>
+                            <tr th:each="booking : ${recentBookings}">
+                                <td th:text="${booking.bookingCode}">BK</td>
+                                <td th:text="${booking.showtime.movie.title}">Movie</td>
+                                <td th:text="${#strings.listJoin(booking.seatIds, ', ')}">A1</td>
+                                <td th:text="|${#numbers.formatDecimal(booking.totalPrice, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</td>
+                                <td><span class="ant-tag tag-green" th:text="${booking.bookingStatus}">confirmed</span></td>
+                            </tr>
+                            <tr th:if="${recentBookings.isEmpty()}"><td colspan="5" class="text-center text-muted">Chưa có booking</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="card">
+                    <div class="card-header">Phim phổ biến</div>
+                    <div class="card-body overflow-auto">
+                        <table class="table">
+                            <thead><tr><th>Phim</th><th>Lượt xem</th></tr></thead>
+                            <tbody>
+                            <tr th:each="movie : ${popularMovies}"><td th:text="${movie.title}">Movie</td><td th:text="${movie.views}">0</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

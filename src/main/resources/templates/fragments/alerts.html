@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="app-flash admin-alert-stack" th:fragment="alerts">
+    <div class="kitty-alert kitty-alert-success" th:if="${successMessage}">
+        <span class="kitty-alert-icon">✓</span>
+        <span th:text="${successMessage}">Success</span>
+    </div>
+    <div class="kitty-alert kitty-alert-danger" th:if="${errorMessage}">
+        <span class="kitty-alert-icon">!</span>
+        <span th:text="${errorMessage}">Error</span>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(pageTitle, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${pageTitle}">Cinema Admin</title>
+    <link rel="stylesheet" th:href="@{/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/App.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminLayout.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminDashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminMovies.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminTheaters.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminShowtimes.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminReports.css}">
+    <link rel="stylesheet" th:href="@{/css/AdminBanners.css}">
+    <link rel="stylesheet" th:href="@{/css/cinema-thymeleaf.css}">
+</head>
+<body>
+<div class="admin-layout admin-main-shell">
+    <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+    <header class="admin-header">
+        <div class="admin-header-content">
+            <h3 class="admin-page-title" th:text="${adminTitle ?: 'Admin Panel'}">Admin Panel</h3>
+            <div class="admin-header-right">
+                <span class="admin-username" th:text="${currentUser != null ? currentUser.fullName : 'Admin'}">Admin</span>
+                <form th:action="@{/logout}" method="post" novalidate>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button class="btn btn-outline-light btn-sm" type="submit">Đăng xuất</button>
+                </form>
+            </div>
+        </div>
+    </header>
+    <main class="admin-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <div class="admin-content-wrapper" th:replace="${content}"></div>
+    </main>
+    <div th:replace="~{fragments/modal :: flashModal}"></div>
+    <div th:replace="~{fragments/modal :: adminConfirmModal}"></div>
+</div>
+<script th:src="@{/bootstrap/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

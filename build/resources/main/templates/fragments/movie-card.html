@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="movie-card ant-card kitty-movie-card" th:fragment="card(movie)">
+    <div class="movie-card-cover">
+        <img th:alt="${movie.title}"
+             th:src="${movie.posterUrl}"
+             th:data-fallback="@{/images/default-movie.svg}"
+             onerror="this.onerror=null;this.src=this.dataset.fallback;">
+        <a class="movie-card-cover-link" th:href="@{/movies/{id}(id=${movie.id})}" th:aria-label="|Xem chi tiết ${movie.title}|"></a>
+        <div class="movie-card-overlay">
+            <div class="movie-card-actions">
+                <a class="button-play" th:href="@{/movies/{id}(id=${movie.id})}">▶</a>
+                <a class="action-button info-button" th:href="@{/movies/{id}(id=${movie.id})}">i</a>
+            </div>
+        </div>
+        <span class="movie-rating-tag ant-tag tag-red" th:text="${movie.rating}">T13</span>
+    </div>
+    <div class="ant-card-body">
+        <a th:href="@{/movies/{id}(id=${movie.id})}" class="movie-card-body-link">
+            <div class="movie-title" th:text="${movie.title}">Tên phim</div>
+            <div class="movie-info">
+                <div class="movie-genre" th:text="${movie.genreText}">Hoạt Hình, Phiêu Lưu</div>
+                <div class="movie-meta"><span>⏱ <span th:text="${movie.duration}">120</span> phút</span></div>
+            </div>
+        </a>
+    </div>
+</div>
+</body>
+</html>

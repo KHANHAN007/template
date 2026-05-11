@@ -1,0 +1,13 @@
+.admin-theaters-page .page-header,
+.admin-rooms-page .page-header,
+.admin-showtimes-page .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-theaters-page .ant-tag + .ant-tag {
+  margin-left: 6px;
+}

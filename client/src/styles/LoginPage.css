@@ -1,0 +1,116 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  padding: 20px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 450px;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.login-card .ant-card-body {
+  padding: 40px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-header h2 {
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.login-header .ant-typography {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.login-options .ant-checkbox-wrapper {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.forgot-password {
+  color: #e50914;
+}
+
+.forgot-password:hover {
+  color: #ff1f28;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.register-link .ant-typography {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.register-link a {
+  color: #e50914;
+  font-weight: 500;
+}
+
+.register-link a:hover {
+  color: #ff1f28;
+}
+
+.demo-accounts {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.demo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.demo-list .ant-typography {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+}
+
+/* Dark theme inputs */
+.login-page .ant-input,
+.login-page .ant-input-password {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.login-page .ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.login-page .ant-input:hover,
+.login-page .ant-input:focus {
+  border-color: #e50914;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.login-page .ant-input-prefix {
+  color: rgba(255, 255, 255, 0.45);
+}

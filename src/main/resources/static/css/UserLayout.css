@@ -1,0 +1,22 @@
+/* LEGACY REACT STYLES */
+/* Convert to Bootstrap 5 or other CSS framework for Thymeleaf templates */
+/* DO NOT use React in final system */
+
+.user-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-content {
+  flex: 1;
+  background: #10141B;
+  padding: 0;
+  min-height: calc(100vh - 64px - 200px);
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Chi tiết vé - Kitty Cinema</title>
+</head>
+<body>
+<main>
+    <div class="booking-detail-page">
+        <div class="booking-detail-container">
+            <div class="booking-detail-header">
+                <a class="btn btn-outline-light" th:href="@{/profile}">← Quay lại</a>
+                <div>
+                    <p class="mb-1 text-muted">Mã đặt vé</p>
+                    <h2 th:text="${booking.bookingCode}">BK</h2>
+                </div>
+                <span class="ant-tag" th:classappend="${booking.bookingStatus == 'cancelled'} ? ' tag-red' : ' tag-green'"
+                      th:text="${booking.bookingStatus == 'cancelled' ? 'Đã hủy' : 'Đã thanh toán'}">Đã thanh toán</span>
+            </div>
+
+            <div class="booking-detail-card card">
+                <div class="card-header">Thông tin vé</div>
+                <div class="card-body">
+                    <div class="booking-detail-movie">
+                        <img th:src="${booking.showtime.movie.posterUrl}" th:alt="${booking.showtime.movie.title}">
+                        <div>
+                            <h3 th:text="${booking.showtime.movie.title}">Movie</h3>
+                            <p class="text-muted mb-1" th:text="|${booking.showtime.movie.duration} phút|">Duration</p>
+                            <p class="mb-0" th:text="|${booking.showtime.format} - ${booking.showtime.language}|">2D</p>
+                        </div>
+                    </div>
+
+                    <div class="booking-detail-grid">
+                        <div><span>Rạp</span><strong th:text="${booking.showtime.theater != null ? booking.showtime.theater.name : booking.showtime.screen.theater.name}">Cinema</strong></div>
+                        <div><span>Ngày chiếu</span><strong th:text="${#temporals.format(booking.showtime.date, 'dd/MM/yyyy')}">Date</strong></div>
+                        <div><span>Giờ chiếu</span><strong th:text="${#temporals.format(booking.showtime.time, 'HH:mm')}">Time</strong></div>
+                        <div><span>Ghế</span><strong th:text="${#strings.listJoin(booking.seatIds, ', ')}">A1</strong></div>
+                        <div><span>Ngày đặt</span><strong th:text="${#temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm')}">Date</strong></div>
+                        <div><span>Thanh toán</span><strong th:text="${booking.paymentMethod}">VNPAY</strong></div>
+                    </div>
+
+                    <div class="booking-detail-total">
+                        <span>Tổng tiền</span>
+                        <strong th:text="|${#numbers.formatDecimal(booking.totalPrice, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</strong>
+                    </div>
+
+                    <div class="booking-cancel-box" th:if="${booking.bookingStatus != 'cancelled'}">
+                        <div>
+                            <h4>Hủy vé & giải phóng ghế</h4>
+                            <p th:if="${canCancel}" class="text-muted mb-0">Bạn có thể hủy vé trước giờ chiếu ít nhất 24 giờ. Ghế sẽ được mở lại ngay cho người khác đặt.</p>
+                            <p th:unless="${canCancel}" class="text-muted mb-0">Vé này không còn đủ điều kiện hủy vì suất chiếu còn dưới 24 giờ.</p>
+                        </div>
+                        <form th:if="${canCancel}" th:action="@{/my-bookings/{code}/cancel(code=${booking.bookingCode})}" method="post" novalidate
+                              onsubmit="return confirm('Bạn chắc chắn muốn hủy vé này? Ghế sẽ được mở lại ngay.')">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button class="btn btn-danger" type="submit">Hủy vé</button>
+                        </form>
+                    </div>
+
+                    <div class="booking-cancelled-box" th:if="${booking.bookingStatus == 'cancelled'}">
+                        Vé đã hủy. Các ghế trong đơn này đã được giải phóng.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

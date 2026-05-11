@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Thanh toán - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="payment-page">
+        <div class="payment-container">
+            <ul class="payment-steps">
+                <li>Chọn ghế</li>
+                <li class="active">Thanh toán</li>
+                <li>Hoàn thành</li>
+            </ul>
+            <div class="row g-4">
+                <div class="col-12 col-lg-8">
+                    <div class="payment-method-card card">
+                        <div class="card-header">Phương thức thanh toán</div>
+                        <div class="card-body">
+                            <form th:action="@{/payment/confirm}" method="post" novalidate>
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <div class="payment-options d-grid gap-3">
+                                    <label class="payment-option card p-3">
+                                        <input type="radio" name="paymentMethod" value="VnPay" checked>
+                                        <span class="payment-option-content"><span class="payment-icon">▣</span><span class="payment-info"><strong>VNPAY Sandbox</strong><small>Chuyển sang cổng thanh toán VNPAY TEST</small></span></span>
+                                    </label>
+                                </div>
+                                <hr>
+                                <p class="payment-note text-muted">Booking chỉ được tạo sau khi VNPAY trả kết quả thanh toán thành công.</p>
+                                <div class="d-flex justify-content-end gap-3">
+                                    <a class="btn btn-outline-light" th:href="@{/booking/{id}(id=${showtime.id})}">Quay lại</a>
+                                    <button class="btn btn-primary btn-lg" type="submit">✓ Xác nhận thanh toán</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <div class="booking-summary-card card">
+                        <div class="card-header">Thông tin đặt vé</div>
+                        <div class="card-body d-flex flex-column gap-3">
+                            <div class="summary-section"><strong>Phim:</strong><span th:text="${movie.title}">Movie</span></div>
+                            <hr>
+                            <div class="summary-section"><strong>Rạp:</strong><span th:text="${cinema != null ? cinema.name : 'Chưa cập nhật'}">Cinema</span></div>
+                            <div class="summary-section"><strong>Suất chiếu:</strong><span th:text="|${#temporals.format(showtime.time, 'HH:mm')} - ${#temporals.format(showtime.date, 'dd/MM/yyyy')}|">10:00</span></div>
+                            <div class="summary-section"><strong>Định dạng:</strong><span th:text="${showtime.format + ' - ' + showtime.language}">2D</span></div>
+                            <hr>
+                            <div class="summary-section"><strong>Ghế:</strong><span th:text="${#strings.listJoin(bookingSession.seatIds, ', ')}">A1</span></div>
+                            <hr>
+                            <div class="total-section">
+                                <strong style="font-size:18px">Tổng cộng:</strong>
+                                <h3 style="color:#e50914;margin:0" th:text="|${#numbers.formatDecimal(bookingSession.totalPrice, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

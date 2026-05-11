@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="modal" id="flashModal" tabindex="-1" th:fragment="flashModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thông báo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" data-admin-confirm-close aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p th:text="${successMessage ?: errorMessage ?: ''}"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="adminConfirmModal" tabindex="-1" th:fragment="adminConfirmModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content admin-confirm-modal">
+            <div class="modal-header">
+                <h5 class="modal-title" id="adminConfirmTitle">Xác nhận thao tác</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="adminConfirmMessage">Bạn có chắc muốn thực hiện thao tác này?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal" data-admin-confirm-close>Hủy</button>
+                <button type="button" class="btn btn-danger" id="adminConfirmSubmit">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

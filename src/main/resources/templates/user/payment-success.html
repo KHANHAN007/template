@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/user-layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Đặt vé thành công - NCC Cinema</title>
+</head>
+<body>
+<main>
+    <div class="payment-success-page">
+        <div class="success-container">
+            <div class="success-card card">
+                <div class="card-body text-center">
+                    <div style="font-size:64px;color:#52c41a">✓</div>
+                    <h2>Đặt vé thành công!</h2>
+                    <p class="text-muted">Cảm ơn bạn đã sử dụng dịch vụ của chúng tôi. Mã đặt vé và thông tin chi tiết đã được ghi nhận.</p>
+                    <div class="booking-code-section">
+                        <span>Mã đặt vé:</span>
+                        <h3 style="color:#e50914;margin:8px 0" th:text="${booking.bookingCode}">BK</h3>
+                        <span class="text-muted">Vui lòng lưu lại mã này để làm thủ tục tại quầy</span>
+                    </div>
+                    <div class="booking-details-card card mt-4 text-start">
+                        <div class="card-header">Chi tiết đặt vé</div>
+                        <div class="card-body">
+                            <table class="table">
+                                <tr><th>Mã đặt vé</th><td th:text="${booking.bookingCode}">BK</td></tr>
+                                <tr><th>Thời gian đặt</th><td th:text="${#temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm')}">Date</td></tr>
+                                <tr><th>Phim</th><td th:text="${booking.showtime.movie.title}">Movie</td></tr>
+                                <tr><th>Rạp</th><td th:text="${booking.showtime.theater != null ? booking.showtime.theater.name : 'Chưa cập nhật'}">Cinema</td></tr>
+                                <tr><th>Ghế đã chọn</th><td th:text="${#strings.listJoin(booking.seatIds, ', ')}">A1</td></tr>
+                                <tr><th>Phương thức thanh toán</th><td th:text="${booking.paymentMethod}">VnPay</td></tr>
+                                <tr><th>Tổng tiền</th><td class="text-danger fw-bold" th:text="|${#numbers.formatDecimal(booking.totalPrice, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</td></tr>
+                                <tr><th>Trạng thái</th><td class="text-success">Đã thanh toán</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="success-actions">
+                        <button class="btn btn-outline-light" type="button" onclick="window.print()">Tải vé PDF</button>
+                        <a class="btn btn-outline-light" th:href="@{/}">Về trang chủ</a>
+                        <a class="btn btn-primary" th:href="@{/my-bookings}">Xem vé của tôi</a>
+                    </div>
+                    <div class="success-note">
+                        <p class="text-muted mb-0">Email xác nhận đã được gửi đến địa chỉ email của bạn<br>Vui lòng đến rạp trước giờ chiếu 15 phút để làm thủ tục<br>Vé đã mua không thể đổi hoặc hoàn trả</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
